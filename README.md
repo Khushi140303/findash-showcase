@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fin-dash.azurewebsites.net/"><img src="https://img.shields.io/badge/Live_Demo-fin--dash.azurewebsites.net-00d4ff?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Live Demo"></a>
+  <a href="https://findash-612y.onrender.com/"><img src="https://img.shields.io/badge/Live_Demo-findash--612y.onrender.com-00d4ff?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 > **NYU CS-GY 6063 Software Engineering Capstone · Spring 2026** · Built by a team of 6. Showcase repo with screenshots, write-up, and a link to the live deployment. My focus areas: frontend components (asset search, detail panel, news feed) and UX decisions across the visual surface. Production code lives in our team's private repo.
 
-> 🔗 **Try it live:** [fin-dash.azurewebsites.net](https://fin-dash.azurewebsites.net/) *(free tier may take ~30s to wake)*
+> 🔗 **Try it live:** [findash-612y.onrender.com](https://findash-612y.onrender.com/) *(free hosting, so the first visit may take 30 to 50 seconds to wake. The cited SEC-filing answers are paused in this demo; the chatbot, news, search and 3D backtest all work.)*
 
 ---
 
@@ -197,5 +197,5 @@ Course: **CS-GY 6063 — Software Engineering I** · Spring 2026 · Professor Ra
 
 <p align="center">
   <i>The production code is private to the team. This repo documents the work and links to the live deployment.</i><br>
-  <a href="https://fin-dash.azurewebsites.net/">→ Try it live</a>
+  <a href="https://findash-612y.onrender.com/">→ Try it live</a>
 </p>
