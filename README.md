@@ -23,7 +23,7 @@
   <img src="screenshots/01_landing.png" alt="FinDash landing page with 3D market constellation" width="100%">
 </p>
 
-> **NYU CS-GY 6063 Software Engineering Capstone · Spring 2026** · Built by a team of 6. Showcase repo with screenshots, write-up, and a link to the live deployment. My focus areas: frontend components (asset search, detail panel, news feed) and UX decisions across the visual surface. Production code lives in our team's private repo.
+> **NYU CS-GY 6063 Software Engineering Capstone · Spring 2026** · Showcase repo with screenshots, write-up, and a link to the live deployment. My focus areas: frontend components (asset search, detail panel, news feed) and UX decisions across the visual surface. Production code lives in our team's private repo.
 
 > 🔗 **Try it live:** [findash-612y.onrender.com](https://findash-612y.onrender.com/) *(free hosting, so the first visit may take 30 to 50 seconds to wake. The cited SEC-filing answers are paused in this demo; the chatbot, news, search and 3D backtest all work.)*
 
@@ -43,7 +43,7 @@ Hovering a bubble casts its shadow onto a vertical time-wall plane behind the sc
 ### 🌀 Constellation-to-Vortex Backtesting
 The product's signature interaction. Authenticated users grab a stock bubble out of the constellation and drag it into a swirling vortex at the bottom of the screen. Dropping the stock triggers a translucent 3D ribbon overlay above the constellation, animating the backtest *without leaving the spatial context*.
 
-The ribbon visualization runs three axes simultaneously: time along X, position equity value along Y, and depth along Z (with constituent strategy legs spreading along Z when a position is expanded). Gain/loss is computed per-segment with green/red coloring, and inline date-range knobs let users scrub the simulation window without leaving the surface. Three strategies are supported in v1 — buy-and-hold, weekly DCA, monthly DCA — computed in a Django backend simulator with an Azure SQL price cache.
+The ribbon visualization runs three axes simultaneously: time along X, position equity value along Y, and depth along Z (with constituent strategy legs spreading along Z when a position is expanded). Gain/loss is computed per-segment with green/red coloring, and inline date-range knobs let users scrub the simulation window without leaving the surface. Three strategies are supported in v1 (buy-and-hold, weekly DCA, monthly DCA), computed in a Django backend simulator with an Azure SQL price cache.
 
 <p align="center">
   <img src="screenshots/07_backtest.png" alt="3D ribbon backtesting overlay" width="90%">
@@ -54,9 +54,9 @@ For authenticated users, the chatbot routes through a Neo4j + Qdrant + MongoDB G
 
 The pipeline uses a three-layer extraction approach rather than a single vector-search step:
 
-1. **Controlled risk ontology** — maps passages to 53 specific categories (e.g., `RISK.GEOPOLITICAL.TRADE_RESTRICTIONS`), recording direction, magnitude, and exact framing
-2. **Open-ended entity extraction** — identifies 3,131 unique real-world entities (FDA, TSMC, specific jurisdictions) so the system picks up novel concepts as they appear in new filings
-3. **Semantic drift detection** — compares framing language across time, flagging when a company's risk language shifts meaningfully between periods
+1. **Controlled risk ontology**: maps passages to 53 specific categories (e.g., `RISK.GEOPOLITICAL.TRADE_RESTRICTIONS`), recording direction, magnitude, and exact framing
+2. **Open-ended entity extraction**: identifies 3,131 unique real-world entities (FDA, TSMC, specific jurisdictions) so the system picks up novel concepts as they appear in new filings
+3. **Semantic drift detection**: compares framing language across time, flagging when a company's risk language shifts meaningfully between periods
 
 This lets the chatbot answer questions like *"What supply chain risks has NVIDIA disclosed over the last three filings, and has the language gotten more severe?"* with disclosed risks ranked by prominence, grounded in quoted passages. Every claim ties back to a specific filing, section, period, and verbatim evidence passage with a clickable SEC source link.
 
@@ -72,7 +72,7 @@ Autocomplete search across U.S. equities, ETFs, and crypto. Clicking any constel
 </p>
 
 ### 📰 Sentiment-Graded News Feed
-Finnhub-backed news strip with rank-normalized sentiment coloring — articles are colored by *rank* within the feed rather than raw score, so contrast is guaranteed regardless of how tight the score distribution is. The most bearish article is always the deepest red; the most bullish is always the deepest green. Ticker tags surface affected names; the side panel pairs each article with the impacted stocks' live price and a top-signals summary.
+Finnhub-backed news strip with rank-normalized sentiment coloring: articles are colored by *rank* within the feed rather than raw score, so contrast is guaranteed regardless of how tight the score distribution is. The most bearish article is always the deepest red; the most bullish is always the deepest green. Ticker tags surface affected names; the side panel pairs each article with the impacted stocks' live price and a top-signals summary.
 
 <p align="center">
   <img src="screenshots/02_news_feed.png" alt="News feed with rank-normalized sentiment coloring" width="90%">
@@ -146,7 +146,7 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 - **170+ commits** across the team's release branch over the semester
 - **15+ production deployments** via GitHub Actions to Azure App Service
 - **84 tracked files** in the web repo (41 backend, 34 frontend, 6 root, 3 scripts)
-- **112 backend tests + 41 GraphRAG pipeline tests** — all passing
+- **112 backend tests + 41 GraphRAG pipeline tests**: all passing
 - **6 contributors** across 7 active branches with PR-based code review
 - **27 commits in a single day** at peak intensity during the final sprint
 
@@ -155,7 +155,7 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 ## 📸 More screenshots
 
 <p align="center">
-  <b>Landing page — 3D constellation + general chatbot</b><br>
+  <b>Landing page: 3D constellation + general chatbot</b><br>
   <img src="screenshots/01_landing.png" width="90%">
 </p>
 
@@ -168,13 +168,13 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 
 ## 🤔 What didn't make the cut (and why)
 
-Honest scope reflection from the team's final report — the original requirements doc had 20 user stories. These features were deferred:
+Honest scope reflection from the team's final report: the original requirements doc had 20 user stories. These features were deferred:
 
-- **Full options chain with Greeks & IV percentile** — reliable real-time options data is gated behind paid APIs that didn't fit the project budget. The team reinvested that time into the GraphRAG pipeline and the constellation-to-vortex interaction
-- **3D options positioning surface (GEX, max-pain bands)** — dependent on the live options data above
-- **Historical simulation environment** — pick a past date, every data surface respects information available before it. The constellation-to-vortex backtesting is the foundation for this
-- **Strategy DSL** — reusable strategy definitions in relative parameters; v1 ships three hard-coded legs as the foundation
-- **Multi-watchlist semantics** — currently one persisted watchlist per user; named multi-watchlist scaffolding is in place
+- **Full options chain with Greeks & IV percentile**: reliable real-time options data is gated behind paid APIs that didn't fit the project budget. The team reinvested that time into the GraphRAG pipeline and the constellation-to-vortex interaction
+- **3D options positioning surface (GEX, max-pain bands)**: dependent on the live options data above
+- **Historical simulation environment**: pick a past date, every data surface respects information available before it. The constellation-to-vortex backtesting is the foundation for this
+- **Strategy DSL**: reusable strategy definitions in relative parameters; v1 ships three hard-coded legs as the foundation
+- **Multi-watchlist semantics**: currently one persisted watchlist per user; named multi-watchlist scaffolding is in place
 
 The platform delivers the core of every user persona's workflow. Deferred features deepen each persona's experience but don't break the platform for any of them.
 
@@ -191,7 +191,7 @@ FinDash was built collaboratively by 6 NYU graduate students:
 - **Natasha Sebastian**
 - **Yukang Luo**
 
-Course: **CS-GY 6063 — Software Engineering I** · Spring 2026 · Professor Raz Saremi · NYU Tandon School of Engineering
+Course: **CS-GY 6063: Software Engineering I** · Spring 2026 · Professor Raz Saremi · NYU Tandon School of Engineering
 
 ---
 
