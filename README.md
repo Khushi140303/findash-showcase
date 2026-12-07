@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black">
   <img src="https://img.shields.io/badge/Three.js-000000?style=flat&logo=three.js&logoColor=white">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white">
@@ -43,7 +42,7 @@ Hovering a bubble casts its shadow onto a vertical time-wall plane behind the sc
 ### 🌀 Constellation-to-Vortex Backtesting
 The product's signature interaction. Authenticated users grab a stock bubble out of the constellation and drag it into a swirling vortex at the bottom of the screen. Dropping the stock triggers a translucent 3D ribbon overlay above the constellation, animating the backtest *without leaving the spatial context*.
 
-The ribbon visualization runs three axes simultaneously: time along X, position equity value along Y, and depth along Z (with constituent strategy legs spreading along Z when a position is expanded). Gain/loss is computed per-segment with green/red coloring, and inline date-range knobs let users scrub the simulation window without leaving the surface. Three strategies are supported in v1 (buy-and-hold, weekly DCA, monthly DCA), computed in a Django backend simulator with an Azure SQL price cache.
+The ribbon visualization runs three axes simultaneously: time along X, position equity value along Y, and depth along Z (with constituent strategy legs spreading along Z when a position is expanded). Gain/loss is computed per-segment with green/red coloring, and inline date-range knobs let users scrub the simulation window without leaving the surface. Three strategies are supported in v1 (buy-and-hold, weekly DCA, monthly DCA), computed in a Django backend simulator with a SQL price cache.
 
 <p align="center">
   <img src="screenshots/07_backtest.png" alt="3D ribbon backtesting overlay" width="90%">
@@ -79,7 +78,7 @@ Finnhub-backed news strip with rank-normalized sentiment coloring: articles are 
 </p>
 
 ### 👤 Authenticated Tier & Watchlist Dashboard
-JWT-based authentication issues an in-memory access token paired with an httpOnly refresh cookie. Logged-in users get a server-persisted watchlist (Azure SQL), a drag-to-reorder dashboard with live ticker tiles, and access to the GraphRAG chatbot and 3D backtesting surface.
+JWT-based authentication issues an in-memory access token paired with an httpOnly refresh cookie. Logged-in users get a server-persisted watchlist, a drag-to-reorder dashboard with live ticker tiles, and access to the GraphRAG chatbot and 3D backtesting surface.
 
 <p align="center">
   <img src="screenshots/06_watchlist.png" alt="Watchlist dashboard with drag-to-reorder ticker tiles" width="90%">
@@ -91,7 +90,7 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  Frontend (React + TypeScript + Three.js + Vite)        │
+│  Frontend (React + Three.js + Vite)                     │
 │  ├── 3D Constellation                                   │
 │  ├── Backtest Ribbons (constellation-to-vortex)         │
 │  ├── Asset Detail Panel                                 │
@@ -105,15 +104,15 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 │  ├── /api/assets/ (yfinance proxy + PriceCache)         │
 │  ├── /api/watchlist/                                    │
 │  ├── /api/backtest/  (3 strategy legs)                  │
-│  └── /api/chat/  → GraphRAG service OR Azure OpenAI     │
+│  └── /api/chat/  → GraphRAG service OR LLM (Groq)       │
 └────────┬─────────────────────────────┬──────────────────┘
          │                             │
 ┌────────▼────────┐         ┌──────────▼──────────────────┐
-│  Azure SQL      │         │  GraphRAG Pipeline          │
+│  SQL database   │         │  GraphRAG Pipeline          │
 │  (App State)    │         │  ├── Neo4j (knowledge graph)│
 │  ├── Users      │         │  ├── Qdrant (embeddings)    │
 │  ├── Watchlist  │         │  ├── MongoDB (extraction)   │
-│  └── PriceCache │         │  └── Azure OpenAI (synth)   │
+│  └── PriceCache │         │  └── LLM answer synthesis   │
 └─────────────────┘         └─────────────────────────────┘
                                        │
                           ┌────────────▼─────────────────┐
@@ -122,7 +121,7 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
                           │  2,102 drift alerts          │
                           └──────────────────────────────┘
 
-         Deployed via GitHub Actions → Azure App Service
+              Deployed on Render (free tier)
 ```
 
 ---
@@ -131,12 +130,12 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18 · TypeScript · Vite · Three.js (raw, not r3f) · Recharts |
+| Frontend | React 18 · Vite · Three.js (raw, not r3f) · Recharts |
 | Backend | Django 5 · Django REST Framework · SimpleJWT · WhiteNoise |
-| App Database | Azure SQL Database (SQLite fallback for offline dev) |
-| Filing Graph | Neo4j · Qdrant · MongoDB · Azure OpenAI |
-| Data | yfinance · Finnhub API |
-| Deployment | Azure App Service · GitHub Actions CI/CD |
+| App Database | SQLite (live demo) |
+| Filing Graph | Neo4j · Qdrant · MongoDB · LLM synthesis |
+| Data | yfinance · Finnhub API · Groq (chatbot LLM) |
+| Deployment | Render · GitHub Actions CI |
 | Testing | Django test framework (112 tests) · pytest (41 GraphRAG tests) · Playwright E2E |
 
 ---
@@ -144,7 +143,7 @@ JWT-based authentication issues an in-memory access token paired with an httpOnl
 ## 📈 By the numbers
 
 - **170+ commits** across the team's release branch over the semester
-- **15+ production deployments** via GitHub Actions to Azure App Service
+- **15+ production deployments** via GitHub Actions CI/CD
 - **84 tracked files** in the web repo (41 backend, 34 frontend, 6 root, 3 scripts)
 - **112 backend tests + 41 GraphRAG pipeline tests**: all passing
 - **6 contributors** across 7 active branches with PR-based code review
